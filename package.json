@@ -1,0 +1,26 @@
+{
+  "name": "owndrive",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Nube privada autoalojada tipo OneDrive: HTTPS, cifrado AES-256-GCM en reposo, multiusuario, versiones, papelera, enlaces compartidos, vistas previas y sincronizacion automatica. Cero dependencias npm.",
+  "license": "MIT",
+  "author": "OwnDrive contributors",
+  "keywords": [
+    "self-hosted",
+    "cloud-storage",
+    "onedrive",
+    "nodejs",
+    "sqlite",
+    "encryption",
+    "windows"
+  ],
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test \"tests/*.test.js\"",
+    "sync": "node sync/sync-agent.js",
+    "user": "node server/cli.js"
+  }
+}

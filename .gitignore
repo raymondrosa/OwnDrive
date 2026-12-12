@@ -1,0 +1,40 @@
+# ---- Datos privados de la instancia (NUNCA publicar) ----
+data/
+blobs/
+uploads/
+backups/
+logs/
+run/
+tmp/
+nube.db
+config.json
+*.npbackup
+*.crt
+*.cer
+*.pfx
+*.p12
+*.key
+*.pem
+*.mobileconfig
+session.json
+agent.lock
+sync.log
+server.pid
+*.log
+
+# ---- Dependencias y artefactos ----
+node_modules/
+npm-debug.log*
+dist/
+*.zip
+
+# ---- Entorno y editores ----
+.env
+.env.*
+.vscode/
+.idea/
+.dsh/
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak

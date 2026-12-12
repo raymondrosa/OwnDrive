@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="referrer" content="no-referrer">
+  <title>Iniciar sesión — OwnDrive</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/login.js" type="module" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#form-login">Saltar al formulario</a>
+
+  <div class="auth-shell">
+    <main class="auth-card" aria-labelledby="login-title">
+      <div class="auth-brand">
+        <span class="brand-mark" data-icon="cloud" aria-hidden="true"></span>
+        <div>
+          <h1 class="auth-title" id="login-title">OwnDrive</h1>
+          <p class="auth-subtitle">Tu almacenamiento seguro, en tu propio servidor.</p>
+        </div>
+      </div>
+
+      <div id="auth-error" class="auth-error" hidden>
+        <span data-icon="alert-circle" aria-hidden="true"></span>
+        <p id="auth-error-text" role="alert"></p>
+      </div>
+
+      <form id="form-login" class="auth-form" novalidate>
+        <label class="field" for="username">
+          <span>Usuario</span>
+          <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
+        </label>
+
+        <label class="field" for="password">
+          <span>Contraseña</span>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+        </label>
+
+        <div id="twofa-block" class="field" hidden>
+          <label for="totp" id="totp-label">Código de verificación</label>
+          <input id="totp" name="totpCode" type="text" inputmode="numeric" autocomplete="one-time-code" spellcheck="false" maxlength="32">
+          <p class="auth-hint" id="twofa-hint">Abre tu aplicación de autenticación e introduce el código de 6 dígitos.</p>
+          <button type="button" id="toggle-recovery" class="link-btn">Usar un código de recuperación</button>
+        </div>
+
+        <button id="login-submit" class="btn btn-primary btn-block" type="submit">Entrar</button>
+      </form>
+
+      <p class="auth-footer">
+        Conexión cifrada con tu servidor.
+      </p>
+    </main>
+  </div>
+</body>
+</html>

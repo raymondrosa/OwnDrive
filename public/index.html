@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="referrer" content="no-referrer">
+  <title>OwnDrive</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" type="module" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <noscript>
+    <p class="boot">Este panel necesita JavaScript para funcionar. Actívalo en tu navegador.</p>
+  </noscript>
+
+  <div id="boot" class="boot" role="status" aria-live="polite">
+    <span class="spinner" aria-hidden="true"></span>
+    <p>Cargando tu nube…</p>
+  </div>
+
+  <div id="app" class="app" hidden>
+    <aside id="sidebar" class="sidebar" aria-label="Barra lateral">
+      <div class="brand">
+        <span class="brand-mark" data-icon="cloud" aria-hidden="true"></span>
+        <span class="brand-text">OwnDrive</span>
+        <button id="btn-sidebar-close" class="icon-btn sidebar-close" type="button" aria-label="Cerrar menú">
+          <span data-icon="close" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <nav class="nav" aria-label="Secciones">
+        <a class="nav-item" href="#/files" data-nav="files">
+          <span data-icon="folder" aria-hidden="true"></span><span>Mi nube</span>
+        </a>
+        <a class="nav-item" href="#/shared" data-nav="shared">
+          <span data-icon="share" aria-hidden="true"></span><span>Compartidos</span>
+        </a>
+        <a class="nav-item" href="#/trash" data-nav="trash">
+          <span data-icon="trash" aria-hidden="true"></span><span>Papelera</span>
+        </a>
+        <a class="nav-item" href="#/settings" data-nav="settings">
+          <span data-icon="settings" aria-hidden="true"></span><span>Ajustes</span>
+        </a>
+        <a class="nav-item" href="#/admin" data-nav="admin" id="nav-admin" hidden>
+          <span data-icon="shield" aria-hidden="true"></span><span>Administración</span>
+        </a>
+      </nav>
+
+      <div class="quota" id="quota-card">
+        <div class="quota-head">
+          <span>Almacenamiento</span>
+          <span id="quota-text" class="quota-text muted">—</span>
+        </div>
+        <progress id="quota-bar" max="100" value="0" aria-label="Uso de almacenamiento"></progress>
+        <p id="quota-detail" class="quota-detail muted"></p>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-box">
+          <span class="avatar" id="avatar" aria-hidden="true">?</span>
+          <span class="user-meta">
+            <strong id="user-display">—</strong>
+            <span id="user-username" class="muted small"></span>
+          </span>
+        </div>
+        <button id="btn-logout" class="btn btn-ghost btn-block" type="button">
+          <span data-icon="logout" aria-hidden="true"></span><span>Cerrar sesión</span>
+        </button>
+      </div>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button id="btn-sidebar-open" class="icon-btn only-mobile" type="button" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false">
+          <span data-icon="menu" aria-hidden="true"></span>
+        </button>
+
+        <form id="search-form" class="search" role="search">
+          <label class="sr-only" for="search-input">Buscar en mi nube</label>
+          <span class="search-icon" data-icon="search" aria-hidden="true"></span>
+          <input id="search-input" name="q" type="search" placeholder="Buscar en mi nube" autocomplete="off">
+          <button class="btn btn-primary btn-sm" type="submit">Buscar</button>
+        </form>
+
+        <div class="topbar-actions">
+          <span id="admin-badge" class="badge badge-accent" hidden>Admin</span>
+          <button id="btn-theme" class="icon-btn" type="button" aria-label="Cambiar entre tema claro y oscuro" aria-pressed="false">
+            <span class="theme-dark-only" data-icon="moon" aria-hidden="true"></span>
+            <span class="theme-light-only" data-icon="sun" aria-hidden="true"></span>
+          </button>
+        </div>
+      </header>
+
+      <main id="contenido" class="content" tabindex="-1">
+        <!-- ============================ MI NUBE ============================ -->
+        <section id="view-files" class="view" aria-label="Mis archivos" hidden>
+          <h1 class="sr-only">Mi nube</h1>
+
+          <div class="view-head">
+            <nav id="breadcrumbs" class="breadcrumbs" aria-label="Ruta de carpetas"></nav>
+            <div class="view-actions">
+              <button id="btn-new-folder" class="btn btn-ghost" type="button">
+                <span data-icon="folder-plus" aria-hidden="true"></span><span>Nueva carpeta</span>
+              </button>
+              <button id="btn-upload-folder" class="btn btn-ghost" type="button">
+                <span data-icon="folder" aria-hidden="true"></span><span>Subir carpeta</span>
+              </button>
+              <button id="btn-upload" class="btn btn-primary" type="button">
+                <span data-icon="upload" aria-hidden="true"></span><span>Subir</span>
+              </button>
+              <input id="file-input" type="file" multiple hidden>
+              <input id="folder-input" type="file" webkitdirectory multiple hidden>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div id="selection-bar" class="selection-bar" hidden>
+              <span id="selection-count">0 seleccionados</span>
+              <button id="btn-sel-download" class="btn btn-ghost" type="button">
+                <span data-icon="download" aria-hidden="true"></span><span>Descargar</span>
+              </button>
+              <button id="btn-sel-move" class="btn btn-ghost" type="button">
+                <span data-icon="move" aria-hidden="true"></span><span>Mover</span>
+              </button>
+              <button id="btn-sel-rename" class="btn btn-ghost" type="button">
+                <span data-icon="edit" aria-hidden="true"></span><span>Renombrar</span>
+              </button>
+              <button id="btn-sel-delete" class="btn btn-danger-ghost" type="button">
+                <span data-icon="trash" aria-hidden="true"></span><span>Eliminar</span>
+              </button>
+              <button id="btn-sel-clear" class="btn btn-ghost" type="button">Cancelar</button>
+            </div>
+
+            <div class="toolbar-right">
+              <label class="inline-field" for="sort-select">Ordenar</label>
+              <select id="sort-select">
+                <option value="name">Nombre</option>
+                <option value="date">Fecha</option>
+                <option value="size">Tamaño</option>
+              </select>
+              <button id="btn-sort-dir" class="icon-btn" type="button" aria-label="Cambiar dirección del orden" data-direction="asc">
+                <span data-icon="arrow-up" aria-hidden="true"></span>
+              </button>
+              <div class="segmented" role="group" aria-label="Tipo de vista">
+                <button id="btn-view-list" class="seg-btn" type="button" aria-pressed="true" aria-label="Vista de lista">
+                  <span data-icon="list" aria-hidden="true"></span>
+                </button>
+                <button id="btn-view-grid" class="seg-btn" type="button" aria-pressed="false" aria-label="Vista de cuadrícula">
+                  <span data-icon="grid" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="files-container" id="files-wrap" aria-live="polite">
+            <div id="files-container"></div>
+            <div id="dropzone" class="dropzone" hidden>
+              <div class="dropzone-inner">
+                <span data-icon="upload-cloud" aria-hidden="true"></span>
+                <p>Suelta archivos o carpetas para subirlos</p>
+              </div>
+            </div>
+          </div>
+
+          <section id="uploads-panel" class="uploads-panel" aria-label="Subidas en curso" hidden>
+            <div class="uploads-head">
+              <h2>Subidas</h2>
+              <progress id="uploads-global" max="100" value="0" aria-label="Progreso global de subidas"></progress>
+              <span id="uploads-summary" class="muted small"></span>
+              <button id="btn-uploads-hide" class="btn btn-ghost btn-sm" type="button">Ocultar</button>
+            </div>
+            <ul id="uploads-list" class="uploads-list"></ul>
+          </section>
+        </section>
+
+        <!-- ============================ COMPARTIDOS ======================== -->
+        <section id="view-shared" class="view" aria-labelledby="shared-title" hidden>
+          <div class="view-head">
+            <h1 id="shared-title" class="view-title">Compartidos</h1>
+            <div class="view-actions">
+              <button id="btn-shares-refresh" class="btn btn-ghost" type="button">
+                <span data-icon="refresh" aria-hidden="true"></span><span>Actualizar</span>
+              </button>
+            </div>
+          </div>
+          <p class="muted">Enlaces que has creado para compartir archivos. Cualquier persona con el enlace podrá descargar el contenido mientras esté activo.</p>
+          <div id="shares-container" class="card-list" aria-live="polite"></div>
+        </section>
+
+        <!-- ============================ PAPELERA =========================== -->
+        <section id="view-trash" class="view" aria-labelledby="trash-title" hidden>
+          <div class="view-head">
+            <h1 id="trash-title" class="view-title">Papelera</h1>
+            <div class="view-actions">
+              <button id="btn-trash-refresh" class="btn btn-ghost" type="button">
+                <span data-icon="refresh" aria-hidden="true"></span><span>Actualizar</span>
+              </button>
+              <button id="btn-empty-trash" class="btn btn-danger" type="button">
+                <span data-icon="trash" aria-hidden="true"></span><span>Vaciar papelera</span>
+              </button>
+            </div>
+          </div>
+          <p class="muted small">Los elementos de la papelera se eliminan definitivamente después del periodo de retención del servidor. También puedes restaurarlos o borrarlos ahora.</p>
+          <div id="trash-container" class="files-container" aria-live="polite"></div>
+        </section>
+
+        <!-- ============================ BÚSQUEDA =========================== -->
+        <section id="view-search" class="view" aria-labelledby="search-title" hidden>
+          <div class="view-head">
+            <h1 id="search-title" class="view-title">Resultados</h1>
+          </div>
+          <div id="search-container" class="files-container" aria-live="polite"></div>
+        </section>
+
+        <!-- ============================ AJUSTES ============================ -->
+        <section id="view-settings" class="view" aria-labelledby="settings-title" hidden>
+          <div class="view-head">
+            <h1 id="settings-title" class="view-title">Ajustes</h1>
+          </div>
+
+          <div class="settings-grid">
+            <section class="card" aria-labelledby="sec-profile">
+              <h2 id="sec-profile">Perfil y seguridad</h2>
+              <dl class="info-list" id="profile-info"></dl>
+            </section>
+
+            <section class="card" aria-labelledby="sec-appearance">
+              <h2 id="sec-appearance">Apariencia</h2>
+              <p class="muted small">Elige una imagen de fondo para el panel. Se guarda solo en este navegador.</p>
+              <input id="bg-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" hidden>
+              <div class="btn-row">
+                <button id="btn-bg-choose" class="btn btn-primary" type="button">
+                  <span data-icon="image" aria-hidden="true"></span><span>Elegir imagen</span>
+                </button>
+                <button id="btn-bg-remove" class="btn btn-ghost" type="button" hidden>
+                  <span data-icon="close" aria-hidden="true"></span><span>Quitar fondo</span>
+                </button>
+              </div>
+              <img id="bg-preview" class="bg-preview" alt="Fondo de pantalla actual" hidden>
+              <p id="bg-status" class="muted small" role="status"></p>
+            </section>
+
+            <section class="card" aria-labelledby="sec-password">
+              <h2 id="sec-password">Cambiar contraseña</h2>
+              <form id="form-password" class="form" novalidate>
+                <label class="field" for="pw-current">
+                  <span>Contraseña actual</span>
+                  <input id="pw-current" type="password" autocomplete="current-password" required>
+                </label>
+                <label class="field" for="pw-new">
+                  <span>Nueva contraseña</span>
+                  <input id="pw-new" type="password" autocomplete="new-password" minlength="12" required>
+                  <small class="muted">Mínimo 12 caracteres. Combina mayúsculas, minúsculas, números o símbolos.</small>
+                </label>
+                <label class="field" for="pw-confirm">
+                  <span>Confirmar nueva contraseña</span>
+                  <input id="pw-confirm" type="password" autocomplete="new-password" required>
+                </label>
+                <p id="pw-feedback" class="form-feedback" role="status"></p>
+                <div>
+                  <button class="btn btn-primary" type="submit">Actualizar contraseña</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="card" aria-labelledby="sec-twofa">
+              <h2 id="sec-twofa">Verificación en dos pasos</h2>
+              <p id="twofa-status" class="muted">Cargando estado…</p>
+              <div class="btn-row">
+                <button id="btn-2fa-setup" class="btn btn-primary" type="button">
+                  <span data-icon="shield" aria-hidden="true"></span><span>Configurar 2FA</span>
+                </button>
+                <button id="btn-2fa-disable" class="btn btn-ghost" type="button" hidden>
+                  <span data-icon="lock" aria-hidden="true"></span><span>Desactivar 2FA</span>
+                </button>
+              </div>
+              <p class="muted small">Protege tu cuenta con un código temporal de tu aplicación de autenticación (TOTP, por ejemplo Aegis, Google Authenticator o 1Password).</p>
+            </section>
+
+            <section class="card" aria-labelledby="sec-sessions">
+              <h2 id="sec-sessions">Sesiones activas</h2>
+              <div id="sessions-container" aria-live="polite"></div>
+            </section>
+
+            <section class="card" aria-labelledby="sec-server">
+              <h2 id="sec-server">Servidor y seguridad</h2>
+              <dl class="info-list" id="server-info"></dl>
+            </section>
+          </div>
+        </section>
+
+        <!-- ============================ ADMINISTRACIÓN ==================== -->
+        <section id="view-admin" class="view" aria-labelledby="admin-title" hidden>
+          <div class="view-head">
+            <h1 id="admin-title" class="view-title">Administración</h1>
+            <div class="view-actions">
+              <button id="btn-admin-refresh" class="btn btn-ghost" type="button">
+                <span data-icon="refresh" aria-hidden="true"></span><span>Actualizar</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="stats-cards" class="stats-grid" aria-live="polite"></div>
+
+          <section class="card" aria-labelledby="sec-users">
+            <div class="card-head">
+              <h2 id="sec-users">Usuarios</h2>
+              <button id="btn-create-user" class="btn btn-primary" type="button">
+                <span data-icon="plus" aria-hidden="true"></span><span>Crear usuario</span>
+              </button>
+            </div>
+            <div id="users-container" aria-live="polite"></div>
+          </section>
+
+          <section class="card" aria-labelledby="sec-audit">
+            <div class="card-head">
+              <h2 id="sec-audit">Auditoría</h2>
+              <div class="filters">
+                <label class="inline-field" for="audit-filter">Filtrar</label>
+                <input id="audit-filter" type="search" placeholder="Acción o usuario" autocomplete="off">
+                <label class="inline-field" for="audit-limit">Filas</label>
+                <select id="audit-limit">
+                  <option value="50">50</option>
+                  <option value="100" selected>100</option>
+                  <option value="200">200</option>
+                </select>
+                <button id="btn-audit-verify" class="btn btn-soft" type="button">
+                  <span data-icon="shield" aria-hidden="true"></span><span>Verificar integridad</span>
+                </button>
+                <button id="btn-audit-refresh" class="btn btn-ghost" type="button">
+                  <span data-icon="refresh" aria-hidden="true"></span><span>Actualizar</span>
+                </button>
+              </div>
+            </div>
+            <p id="audit-verify-result" class="form-feedback" role="status"></p>
+            <div id="audit-container" aria-live="polite"></div>
+            <div class="pager">
+              <button id="btn-audit-prev" class="btn btn-ghost btn-sm" type="button">
+                <span data-icon="chevron-left" aria-hidden="true"></span><span>Anterior</span>
+              </button>
+              <span id="audit-page-info" class="muted small"></span>
+              <button id="btn-audit-next" class="btn btn-ghost btn-sm" type="button">
+                <span>Siguiente</span><span data-icon="chevron-right" aria-hidden="true"></span>
+              </button>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

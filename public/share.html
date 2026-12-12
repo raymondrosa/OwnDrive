@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="referrer" content="no-referrer">
+  <title>Archivo compartido — OwnDrive</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/share.js" type="module" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#share-card">Saltar al contenido</a>
+
+  <div class="share-shell">
+    <main class="share-card" id="share-card" aria-labelledby="share-title">
+      <div class="auth-brand">
+        <span class="brand-mark" data-icon="share" aria-hidden="true"></span>
+        <div>
+          <h1 class="auth-title" id="share-title">Enlace compartido</h1>
+          <p class="auth-subtitle">OwnDrive</p>
+        </div>
+      </div>
+
+      <div id="share-loading" class="preview-loading" role="status">
+        <span class="spinner spinner-sm" aria-hidden="true"></span>
+        <span>Cargando el enlace…</span>
+      </div>
+
+      <div id="share-error" class="auth-error" hidden>
+        <span data-icon="alert-circle" aria-hidden="true"></span>
+        <p id="share-error-text" role="alert"></p>
+      </div>
+
+      <section id="share-content" hidden>
+        <div class="share-icon" id="share-icon"><span data-icon="file" aria-hidden="true"></span></div>
+
+        <div class="share-meta">
+          <strong id="share-name">Archivo</strong>
+          <span id="share-detail" class="muted small"></span>
+        </div>
+
+        <div id="share-password-block" class="auth-form" hidden>
+          <label class="field" for="share-password">
+            <span>Contraseña del enlace</span>
+            <input id="share-password" type="password" autocomplete="current-password">
+          </label>
+          <button id="share-unlock" class="btn btn-primary btn-block" type="button">Desbloquear</button>
+        </div>
+
+        <div id="share-download-block" class="share-download" hidden>
+          <button id="share-download" class="btn btn-primary btn-block" type="button">
+            <span data-icon="download" aria-hidden="true"></span>
+            <span>Descargar archivo</span>
+          </button>
+          <p class="auth-hint" id="share-limit"></p>
+        </div>
+
+        <p id="share-unavailable" class="auth-hint" hidden>La descarga de este enlace no está disponible.</p>
+
+        <div class="share-note">
+          <span data-icon="lock" aria-hidden="true"></span>
+          <p>Contenido privado compartido de forma segura. El enlace puede caducar o dejar de estar disponible.</p>
+        </div>
+      </section>
+
+      <p class="auth-footer"><a href="/">Ir a mi nube</a></p>
+    </main>
+  </div>
+</body>
+</html>
